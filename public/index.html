@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Кнопка команд</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Balsamiq+Sans:wght@400;700&family=Rubik+Mono+One&display=swap">
+<style>
+:root{
+  /* Сине-бирюзовый градиент с летающей ерундой (утки, носки, пицца), улиткой и ракетой; кремовые карточки с тонкой обводкой, коралловая кнопка с пульсирующим кольцом */
+  color-scheme:light;
+  --bg:#ffd166; --sea1:#1e8c8c; --sea2:#2c5fae; --card:#fffaf0; --ink:#262a40; --red:#f25c54; --red-deep:#b83a34;
+  --blue:#bcdcff; --pink:#ffc2dc; --green:#a6e6bf; --mute:#666b85;
+  --display:"Rubik Mono One","Arial Black",Impact,sans-serif; --body:"Balsamiq Sans","Comic Sans MS","Segoe UI",sans-serif;
+}
+html,body{height:100%;margin:0}
+body{background:linear-gradient(165deg,var(--sea1),var(--sea2)) fixed var(--sea2);color:#fff;font:17px/1.4 var(--body);-webkit-tap-highlight-color:transparent;overflow-x:hidden}
+.sea{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.sea i{position:absolute;bottom:-90px;font-style:normal;opacity:.5;animation:float linear infinite}
+.sea i:nth-child(1){left:5%;font-size:44px;animation-duration:21s}
+.sea i:nth-child(2){left:26%;font-size:30px;animation-duration:15s;animation-delay:-6s}
+.sea i:nth-child(3){left:50%;font-size:54px;animation-duration:27s;animation-delay:-12s}
+.sea i:nth-child(4){left:72%;font-size:36px;animation-duration:18s;animation-delay:-3s}
+.sea i:nth-child(5){left:88%;font-size:28px;animation-duration:13s;animation-delay:-9s}
+.sea i:nth-child(6){left:38%;font-size:40px;animation-duration:24s;animation-delay:-17s}
+.sea .snail,.sea .turtle,.sea .rocket{opacity:.9;font-size:34px}
+.sea .snail{left:-60px;bottom:8px;animation:crawl 48s linear infinite}
+.sea .turtle{left:auto;right:-60px;bottom:46px;animation:crawlback 70s linear infinite;animation-delay:-20s}
+.sea .rocket{left:0;bottom:0;font-size:40px;animation:zoom 11s linear infinite}
+@keyframes float{from{transform:rotate(-20deg)}to{transform:translateY(-125vh) rotate(340deg)}}
+@keyframes crawl{from{transform:scaleX(-1)}to{transform:translateX(calc(100vw + 120px)) scaleX(-1)}}
+@keyframes crawlback{to{transform:translateX(calc(-100vw - 120px))}}
+@keyframes zoom{0%,80%{transform:translate(-15vw,15vh)}100%{transform:translate(110vw,-110vh)}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+@keyframes pulse{0%{transform:scale(1);opacity:.55}100%{transform:scale(1.28);opacity:0}}
+@keyframes wiggle{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+section:not([hidden])>*{animation:rise .35s ease-out both}
+section:not([hidden])>*:nth-child(2){animation-delay:.05s}
+section:not([hidden])>*:nth-child(3){animation-delay:.1s}
+section:not([hidden])>*:nth-child(4){animation-delay:.15s}
+section:not([hidden])>*:nth-child(n+5){animation-delay:.2s}
+.fly{position:fixed;z-index:5;font-size:26px;pointer-events:none}
+main{position:relative;z-index:1;max-width:520px;margin:0 auto;padding:20px 16px 36px;box-sizing:border-box;min-height:100%;display:flex;flex-direction:column;gap:18px}
+h1,h2{font-family:var(--display);margin:0;text-wrap:balance;line-height:1.15}
+h1{font-size:23px;text-shadow:0 3px 0 rgba(0,0,0,.22)}
+h2{font-size:15px}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:4px solid var(--blue);outline-offset:2px}
+[hidden]{display:none!important}
+.card{color:var(--ink);background:var(--card);border:2px solid var(--ink);border-radius:16px;box-shadow:0 4px 0 var(--ink)}
+.note{color:#dff3f3;font-size:15px;margin:0}
+.bubble{color:var(--ink);background:var(--card);border:2px solid var(--ink);border-radius:18px;padding:10px 14px;margin:0;font-weight:700;position:relative;align-self:flex-start}
+.bubble::after{content:"";position:absolute;left:26px;bottom:-12px;border:6px solid transparent;border-top-color:var(--ink)}
+.link{background:none;border:0;text-decoration:underline;padding:6px 0;align-self:flex-start;font-weight:700}
+.field{color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:12px;padding:11px 13px;width:100%;box-sizing:border-box}
+.stack{display:flex;flex-direction:column;gap:14px}
+@keyframes pop{0%{transform:scale(.6)}70%{transform:scale(1.08)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* вход */
+.pick{display:block;width:100%;text-align:left;padding:14px 16px;font-weight:700;font-size:18px;transition:transform .08s,box-shadow .08s}
+.pick:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.pick.admin{background:var(--ink);color:#fff;font-family:var(--display);font-size:16px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pairname{color:var(--ink);font-family:var(--display);font-size:13px;margin:0 0 8px;display:inline-block;background:var(--pink);border:2px solid var(--ink);border-radius:999px;padding:3px 12px}
+.team2 .pairname{background:var(--blue)} .team3 .pairname{background:var(--green)}
+.go{color:var(--ink);background:var(--green);border:2px solid var(--ink);border-radius:12px;box-shadow:0 3px 0 var(--ink);padding:12px 16px;font-weight:700}
+.err{color:var(--red-deep);font-weight:700;margin:0;background:#fff;border:2px solid var(--ink);border-radius:12px;padding:8px 12px}
+
+/* игрок */
+.play{flex:1}
+.buzzwrap{flex:1;display:flex;align-items:center;justify-content:center;min-height:330px}
+.pad{position:relative;width:min(78vw,290px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:var(--ink);box-shadow:0 10px 0 rgba(0,0,0,.2)}
+.pad::after{content:"";position:absolute;inset:0;border-radius:50%;border:6px solid var(--bg);animation:pulse 1.8s ease-out infinite;pointer-events:none}
+.pad.off::after{animation:none;opacity:0}
+.buzz{position:relative;width:78%;aspect-ratio:1;border-radius:50%;border:0;font-family:var(--display);font-size:34px;color:#fff;
+  background:radial-gradient(circle at 50% 30%,#ff8a80 0,var(--red) 60%);
+  box-shadow:0 14px 0 var(--red-deep);transform:translateY(-14px);transition:transform .05s,box-shadow .05s;touch-action:manipulation;user-select:none}
+.buzz::before{content:"";position:absolute;left:20%;top:10%;width:36%;height:18%;border-radius:50%;background:rgba(255,255,255,.35);transform:rotate(-24deg);pointer-events:none}
+.buzz:active:not(:disabled),.buzz:disabled{transform:translateY(-2px);box-shadow:0 2px 0 var(--red-deep)}
+.buzz:disabled{cursor:default;filter:saturate(.4) brightness(.85);font-size:21px}
+.status{text-align:center;font-weight:700;font-size:19px;min-height:2.8em;margin:0}
+
+/* админ */
+.head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.reset{background:var(--bg);color:var(--ink);border:2px solid var(--ink);border-radius:12px;box-shadow:0 3px 0 var(--ink);padding:12px 16px;font-weight:700}
+.reset:active,.go:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
+.queue{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
+.row{display:grid;grid-template-columns:52px 1fr;align-items:center;gap:12px;padding:12px 14px;animation:pop .25s ease-out}
+.row .n{font-size:38px;text-align:center;line-height:1}
+.row.first{background:#fff4cc}
+.row .t{font-family:var(--display);font-size:17px;overflow-wrap:anywhere}
+.row .p{font-size:15px}
+.row .g{font-variant-numeric:tabular-nums;font-weight:700}
+.row.wait{background:rgba(255,250,240,.72);animation:none}
+.row.first .n{animation:wiggle 1s ease-in-out infinite}
+</style>
+</head>
+<body>
+<div class="sea" aria-hidden="true"><i>🦆</i><i>🧦</i><i>🍕</i><i>👀</i><i>🥒</i><i>🧠</i><i class="snail">🐌</i><i class="turtle">🐢</i><i class="rocket">🚀</i></div>
+<main>
+
+<section id="v-login" class="stack">
+  <h1>Ну и кто ты, воин?</h1>
+  <button class="pick card admin" id="pick-admin" type="button">😎 Админ (главный по кнопкам)</button>
+  <div id="pairs" class="stack"></div>
+  <p class="note">Выбери себя. Чужое имя брать некрасиво, мы всё видим 👀</p>
+</section>
+
+<section id="v-pass" class="stack" hidden>
+  <h1>Стоять! Пароль?</h1>
+  <p class="bubble">Сюда пускают только красивых 🕶️</p>
+  <form id="pass-form" class="stack">
+    <label for="pass-input">Пароль админа</label>
+    <input class="field" id="pass-input" type="password" autocomplete="off">
+    <p class="err" id="pass-err" hidden></p>
+    <button class="go" type="submit">Пустите, я свой</button>
+  </form>
+  <button class="link" type="button" data-back>Ой, я не админ, назад</button>
+</section>
+
+<section id="v-player" class="stack play" hidden>
+  <div class="stack" style="gap:6px">
+    <h1 id="me-name"></h1>
+    <p class="note" id="me-mate"></p>
+  </div>
+  <p class="pairname" id="my-team" style="align-self:flex-start"></p>
+  <div class="buzzwrap"><div class="pad"><button class="buzz" id="buzz" type="button" disabled>Секунду</button></div></div>
+  <p class="status" id="me-status"></p>
+  <button class="link" type="button" data-back>Я не тот, за кого себя выдаю (сменить имя)</button>
+</section>
+
+<section id="v-admin" class="stack" hidden>
+  <div class="head">
+    <h1>Кто тут самый быстрый?</h1>
+    <button class="reset" id="reset" type="button">🔄 Обновить очередь</button>
+  </div>
+  <p class="bubble" id="adm-note"></p>
+  <ol class="queue" id="queue"></ol>
+  <h2>Переименовать команды</h2>
+  <div class="stack" id="names"></div>
+  <button class="link" type="button" data-back>Выйти из панели</button>
+</section>
+
+<p class="err" id="net" hidden></p>
+</main>
+
+<script>
+var PLAYERS=[
+  {id:'p1',name:'Толгонай',team:'t1'},{id:'p2',name:'Сардар',team:'t1'},
+  {id:'p3',name:'Бактыбек',team:'t2'},{id:'p4',name:'Айдай',team:'t2'},
+  {id:'p5',name:'Мелис',team:'t3'},{id:'p6',name:'Таалай',team:'t3'}];
+var TEAMS=['t1','t2','t3'];
+var DEF={t1:'Команда 1',t2:'Команда 2',t3:'Команда 3'};
+var MEDAL=['🥇','🥈','🐢'];
+var PLACE=['Молния! Остальные ещё моргали ⚡','Почти. Палец разминать надо было 🤏','Интернет через голубиную почту 🕊️'];
+var PRESSED=['Палец-ракета 🚀','Нажато. Теперь молимся 🙏','Кнопка в шоке от такой скорости 😳','Это было красиво. Наверное 🤌'];
+var WRONG=['Не красавчик 😬 Попробуй ещё','Мимо. Охрана уже смеётся 😂','Пароль не тот, но попытка засчитана 🫡'];
+var IDLE=['ЖМИ, НЕ ДУМАЙ! 🔥','Кто не нажал, тот моет посуду 🍽️','Быстрее, чем начальник пишет в пятницу вечером 📲'];
+function $(id){return document.getElementById(id)}
+function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+function pick(a,seed){return a[Math.abs(seed)%a.length]}
+function store(k,v){try{if(v===undefined)return sessionStorage.getItem(k);if(v===null)sessionStorage.removeItem(k);else sessionStorage.setItem(k,v)}catch(e){return null}}
+function post(path,data){
+  data.action=path.slice(1);
+  return fetch('/api/game',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}).then(function(r){poll();return r});
+}
+
+var view='login',pid=null,token=store('token')||null;
+var S={round:0,presses:{},names:{}},loaded=false,sending=false;
+function teamName(t){return S.names[t]||DEF[t]}
+function player(id){return PLAYERS.filter(function(p){return p.id===id})[0]}
+function mates(t){return PLAYERS.filter(function(p){return p.team===t})}
+
+function order(){
+  return TEAMS.map(function(t){
+    var best=null;
+    mates(t).forEach(function(m){var p=S.presses[m.id];if(p&&(!best||p.t<best.t))best={t:p.t,who:m.name}});
+    return {team:t,best:best};
+  }).sort(function(a,b){return (a.best?a.best.t:Infinity)-(b.best?b.best.t:Infinity)});
+}
+
+function show(){
+  ['login','pass','player','admin'].forEach(function(v){$('v-'+v).hidden=view!==v});
+  if(view==='player'){
+    var me=player(pid),mate=mates(me.team).filter(function(p){return p.id!==me.id})[0];
+    $('me-name').textContent='Привет, '+me.name+'!';
+    $('me-mate').textContent='Твой напарник: '+mate.name+'. Не подведи его 🤝';
+  }
+  render();
+}
+
+function render(){
+  TEAMS.forEach(function(t){var c=$('cap-'+t);if(c)c.textContent=teamName(t)});
+  if(view==='player'){
+    var me=player(pid);
+    $('my-team').textContent='Ваша банда: '+teamName(me.team);
+    var b=$('buzz'),mine=S.presses[me.id],st=$('me-status');
+    if(!loaded){b.disabled=true;b.textContent='Секунду';st.textContent='Подключаемся…'}
+    else if(mine||sending){
+      b.disabled=true;b.textContent='Нажато';
+      var q=order(),i=0;q.forEach(function(x,k){if(x.team===me.team)i=k});
+      st.textContent=mine?pick(PRESSED,S.round+me.id.charCodeAt(1))+' Ваша команда на месте '+(i+1)+'.':'Летит…';
+    }else{b.disabled=false;b.textContent='ЖМИ!';st.textContent=pick(IDLE,S.round+me.id.charCodeAt(1))}
+    b.parentNode.classList.toggle('off',b.disabled);
+  }
+  if(view==='admin'){
+    var q2=order(),first=q2[0].best?q2[0].best.t:null,done=q2.filter(function(x){return x.best}).length;
+    $('adm-note').textContent=done===0?'Тишина. Все делают вид, что не слышали 🦗':done<3?'Кто-то уже нажал, кто-то ещё ищет кнопку 🔍':'Все отстрелялись. Выноси вердикт, судья 👨‍⚖️';
+    var list=$('queue');list.textContent='';
+    q2.forEach(function(x,i){
+      var li=el('li','row card'+(x.best?(i===0?' first':''):' wait'));
+      li.appendChild(el('span','n',x.best?MEDAL[i]:'😴'));
+      var mid=el('div');
+      mid.appendChild(el('div','t',teamName(x.team)));
+      if(x.best){
+        mid.appendChild(el('div','p','Нажал(а): '+x.best.who));
+        mid.appendChild(el('div','g',i===0?'первые':'отстали на '+((x.best.t-first)/1000).toFixed(2).replace('.',',')+' с'));
+        mid.appendChild(el('div','p',PLACE[i]));
+      }else mid.appendChild(el('div','p',mates(x.team).map(function(m){return m.name}).join(' и ')+' ещё спят'));
+      li.appendChild(mid);list.appendChild(li);
+    });
+    TEAMS.forEach(function(t){var f=$('name-'+t);if(f&&document.activeElement!==f)f.value=teamName(t)});
+  }
+}
+
+function saveName(t,value){
+  var name=value.trim().slice(0,30);
+  if(!name||name===teamName(t))return;
+  post('/name',{team:t,name:name,token:token}).then(function(r){if(r.status===401){token=null;store('token',null);go('pass')}}).catch(offline);
+}
+function offline(){var n=$('net');n.hidden=false;n.textContent='Связь пропала 📡 Проверьте интернет.'}
+
+function press(){
+  var me=player(pid);
+  if(!loaded||sending||S.presses[me.id])return;
+  sending=true;burst();render();
+  post('/press',{pid:me.id}).catch(offline).then(function(){sending=false;render()});
+}
+
+function burst(){
+  if(!document.body.animate||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  var r=$('buzz').getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,E=['⚡','🔥','💥','🚀','😎','⭐'];
+  for(var i=0;i<14;i++){
+    var s=el('span','fly',E[i%E.length]),a=Math.PI*2*i/14,d=120+Math.random()*90;
+    s.style.left=cx-13+'px';s.style.top=cy-13+'px';document.body.appendChild(s);
+    s.animate([{transform:'translate(0,0) scale(.4)',opacity:1},{transform:'translate('+Math.cos(a)*d+'px,'+Math.sin(a)*d+'px) scale(1.2) rotate('+(Math.random()*240-120)+'deg)',opacity:0}],{duration:800,easing:'cubic-bezier(.2,.8,.3,1)'}).onfinish=(function(n){return function(){n.remove()}})(s);
+  }
+}
+function go(v,p){view=v;pid=p||null;store('pid',pid);show()}
+
+TEAMS.forEach(function(t,i){
+  var box=el('div','team'+(i+1)),grid=el('div','pair');
+  var cap=el('p','pairname',DEF[t]);cap.id='cap-'+t;
+  mates(t).forEach(function(p){
+    var b=el('button','pick card',p.name);b.type='button';
+    b.onclick=function(){go('player',p.id)};
+    grid.appendChild(b);
+  });
+  box.appendChild(cap);box.appendChild(grid);$('pairs').appendChild(box);
+
+  var wrap=el('div','stack'),lab=el('label',null,mates(t).map(function(m){return m.name}).join(' и '));
+  wrap.style.gap='6px';
+  var inp=el('input','field');inp.id='name-'+t;inp.maxLength=30;inp.autocomplete='off';lab.htmlFor=inp.id;
+  inp.onchange=function(){saveName(t,inp.value)};
+  wrap.appendChild(lab);wrap.appendChild(inp);$('names').appendChild(wrap);
+});
+
+$('pick-admin').onclick=function(){
+  if(token)return go('admin');
+  $('pass-input').value='';$('pass-err').hidden=true;go('pass');$('pass-input').focus();
+};
+var tries=0;
+$('pass-form').onsubmit=function(e){
+  e.preventDefault();
+  post('/login',{password:$('pass-input').value}).then(function(r){return r.json()}).then(function(d){
+    if(d.ok){token=d.token;store('token',token);go('admin')}
+    else{var er=$('pass-err');er.hidden=false;er.textContent=pick(WRONG,tries++)}
+  }).catch(offline);
+};
+Array.prototype.forEach.call(document.querySelectorAll('[data-back]'),function(b){b.onclick=function(){go('login')}});
+$('buzz').addEventListener('pointerdown',press);
+$('buzz').addEventListener('click',press);
+$('reset').onclick=function(){
+  post('/reset',{token:token}).then(function(r){if(r.status===401){token=null;store('token',null);go('pass')}}).catch(offline);
+};
+
+var saved=store('pid');
+if(saved&&player(saved)){view='player';pid=saved}
+show();
+
+// Сервер на Vercel не держит постоянное соединение, поэтому страница сама спрашивает состояние раз в секунду
+var last='';
+function poll(){
+  fetch('/api/game',{cache:'no-store'}).then(function(r){return r.text()}).then(function(text){
+    var d=JSON.parse(text),n=$('net');
+    if(d.error){n.hidden=false;n.textContent=d.error==='no_db'?'База не подключена. Подключите Upstash Redis к проекту в Vercel и разверните его заново.':'База не отвечает, пробуем ещё раз…';return}
+    n.hidden=true;
+    if(text===last)return;
+    last=text;S=d;loaded=true;render();
+  }).catch(offline);
+}
+setInterval(function(){if(!document.hidden)poll()},1200);
+document.addEventListener('visibilitychange',function(){if(!document.hidden)poll()});
+poll();
+</script>
+</body>
+</html>

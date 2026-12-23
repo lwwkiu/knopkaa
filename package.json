@@ -1,0 +1,7 @@
+{
+  "name": "knopka-komand",
+  "version": "1.0.0",
+  "description": "Игровая кнопка на скорость для трёх команд (версия для Vercel)",
+  "private": true,
+  "engines": { "node": ">=18" }
+}
